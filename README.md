@@ -1,47 +1,60 @@
 # Bratatouille Workstation
 
-Estacao de trabalho web para **Debian 13 + IceWM**, projetada para o Lenovo Yoga 300 (Celeron N2840, 2 GB RAM, 32 GB eMMC).
+Debian 13 + IceWM minimalista para Lenovo Yoga 300, Celeron N2840, 2 GB de RAM e eMMC de 32 GB.
 
-## Objetivo
+## Estado
 
-Poucos processos em segundo plano e acesso facil a WhatsApp Web, Trello, Google Drive, Melhor Envio e navegador. Os atalhos **nao** deixam os sites abertos ate que o usuario clique. Todos usam o perfil existente do Firefox ESR.
+**v0.2 — personalizacao visual e correcao de atalhos.** O papel de parede e os icones SVG sao ilustracoes locais leves, nao logos oficiais. Nao usamos um ambiente grafico completo nem compositor.
 
-## Instalacao no Lenovo
+## Atualizar no Lenovo (instalacao anterior)
 
-Abra o terminal do IceWM e execute, um comando por vez:
+Abra um terminal e execute **um comando por vez**:
 
 ```bash
-sudo apt update
-sudo apt install -y git
+cd /tmp/bratatouille-workstation
+git pull --ff-only
+sudo bash install.sh
+```
+
+Se a pasta nao existir:
+
+```bash
 cd /tmp
 git clone https://github.com/thiagoyudji/bratatouille-workstation.git
 cd bratatouille-workstation
 sudo bash install.sh
 ```
 
-Quando terminar, execute `sudo reboot`.
+Ao finalizar:
 
-**Nao execute automaticamente codigo de um repositório que voce nao conferiu.** Este script ainda precisa ser testado diretamente no Lenovo. Ele nao formata o disco, nao apaga o Firefox e tenta preservar as configuracoes existentes. Os backups de arquivos substituidos ficam em `/var/backups/bratatouille-workstation/`.
+```bash
+sudo reboot
+```
 
-## Modulos
+**Nao use `curl ... | bash`.** Revise o conteudo antes de executar. Ainda requer validacao no equipamento real.
 
-| Arquivo | Responsabilidade |
-| --- | --- |
-| `modules/01-system.sh` | Base grafica, IceWM, LightDM e Firefox ESR |
-| `modules/02-performance.sh` | Instalar ZRAM preservando a configuracao existente |
-| `modules/03-desktop.sh` | PCManFM na inicializacao e preferencias basicas |
-| `modules/04-apps.sh` | Criar atalhos sem duplicar aplicativos |
-| `modules/05-browser.sh` | Preservar o perfil do Firefox e as sessoes |
-| `modules/06-network.sh` | Adicionar utilitario grafico, sem migrar Wi-Fi |
-| `modules/07-boot.sh` | Preservar UEFI e GRUB por enquanto |
-| `modules/08-security.sh` | Pacote de atualizacoes de seguranca |
+## O que a v0.2 faz
 
-## Proximas etapas
+- Aplica papel de parede verde Bratatouille via PCManFM.
+- Substitui os cinco atalhos gerenciados pelo projeto, corrigindo o WhatsApp que aparecia como arquivo generico.
+- Usa icones vetoriais leves e um so perfil do Firefox ESR.
+- Reduz indicadores tecnicos da barra IceWM.
+- Preserva cookies, logins, historico e cache do navegador.
+- Mantem ZRAM atual, particionamento, Wi-Fi, contas e boot.
+- Faz backups dos arquivos substituidos em `/var/backups/bratatouille-workstation/`.
 
-- Personalizacao visual Bratatouille (tema, papel de parede e icones oficiais).
-- Verificar se NetworkManager pode gerenciar o Wi-Fi antes de alterar a rede.
-- Medir CPU e memoria com WhatsApp e Trello autenticados.
-- Avaliar inicializacao mais amigavel, sem ocultar erros importantes.
-- Configurar contas operacionais e permissões antes de uso com banco.
+## Estrutura
 
-**Status:** primeira versao conservadora; nao promete boot personalizado, login automatico nem limpeza de cache. Nenhuma senha ou token deve ser publicada aqui.
+- `install.sh`: orquestra os modulos.
+- `modules/01-system.sh`: base grafica e Firefox ESR.
+- `modules/02-performance.sh`: ZRAM.
+- `modules/03-desktop.sh`: PCManFM, papel de parede e barra.
+- `modules/04-apps.sh`: atalhos da area de trabalho.
+- `modules/05-browser.sh`: preservacao do Firefox.
+- `modules/06-network.sh`: utilitarios de rede, sem migracao de interface.
+- `modules/07-boot.sh`: boot inalterado.
+- `modules/08-security.sh`: pacote de seguranca.
+
+## Futuras melhorias
+
+Login grafico e boot, seguranca para operacoes financeiras, controles de volume/energia e teste com WhatsApp/Trello autenticados. Nao ativar automaticamente login para usuarios compartilhados sem revisar os riscos. Nao armazenar credenciais neste repositorio.

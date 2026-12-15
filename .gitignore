@@ -1,6 +1,0 @@
-*.log
-*.swp
-*.bak
-.env
-credentials/
-secrets/
