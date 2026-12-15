@@ -1,5 +1,5 @@
 name: Visual laboratory
-on: [push, workflow_dispatch]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -33,6 +33,29 @@ jobs:
             xdotool key ctrl+Escape
             sleep 1
             import -window root evidence/menu.png
+            xdotool key Escape
+            kill "$wm"
+            wait "$wm" || true
+            bash migrations/023_forest_interface.sh
+            bash migrations/023_forest_interface.sh
+            icewm > evidence/candidate.log 2>&1 &
+            wm=$!
+            sleep 3
+            kill -0 "$wm"
+            xterm -title CandidateOne &
+            xterm -title CandidateTwo &
+            timeout 15 xdotool search --sync --onlyvisible --name CandidateTwo
+            sleep 2
+            import -window root evidence/candidate.png
+            xdotool key ctrl+Escape
+            sleep 1
+            import -window root evidence/candidate-menu.png
+            xdotool key Escape
+            pcmanfm "$HOME" &
+            sleep 3
+            import -window root evidence/candidate-files.png
+            cat evidence/candidate.log
+            grep -Ei "TaskBarShowShowDesktopButton|Color.*TaskBar|ColorToolTip|Look=" evidence/native-preferences.txt || true
           '
       - uses: actions/upload-artifact@v4
         if: always()
