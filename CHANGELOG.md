@@ -17,3 +17,5 @@
 - 015: centered small logo, browser HTTPS shortcut, PNG WhatsApp icon, rename custom settings submenu. Native taskbar borders and tray icons unresolved; CI and hardware pending.
 
 - 016: normal user terminal in Ferramentas and application launcher; preserves authenticated admin terminal. No graphical environment required to install.
+
+- 017: explicit native toolbar/button colors, transparent clock background, consistent battery typography and solid taskbar pixmaps. Native bevel removal not guaranteed; visual acceptance pending.
