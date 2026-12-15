@@ -26,10 +26,10 @@ Normative terms MUST, MUST NOT and SHOULD apply to every agent. DESIGN_SYSTEM.md
 5. Record each requirement as PASS, FAIL, BLOCKED or NOT RUN, with evidence URL, measured values and reason. Never mark hardware checks passed from Xvfb.
 6. Do not promote candidate to v0.7 before relevant laboratory evidence is reviewed. Hardware-only checks remain explicitly pending until real-device acceptance. User stays on existing release branch.
 
-## Open decisions — do not invent policy
-- UI-D01: whether taskbar buttons combine multiple windows of same app or show each window separately. Preserve current behavior pending approval.
-- UI-D02: whether closing the lid suspends, locks, or does nothing on AC/battery. Preserve current behavior pending approval.
-- UI-D03: whether employees may install software or change system settings beyond authenticated administrator access. Preserve existing security model.
-- UI-D04: whether to allow desktop shortcuts created by employees or enforce a fixed corporate layout. Preserve user files and existing shortcuts.
-- UI-D05: whether actual Windows geometry should be measured from Windows 10 or 11 and at what display scaling. Current design targets are provisional, not verified Microsoft measurements.
+## Maintainer decisions — approved
+- UI-D01: Windows 11 default taskbar behavior: combine windows by application, hide labels by default, provide access to each window. If IceWM cannot reproduce this natively, document the gap and seek approval before adding dependencies.
+- UI-D02: delegated decision: suspend on lid close on AC and battery, provided suspend/resume is verified on the Lenovo; preserve current behavior until verified. Do not risk loss of work or connectivity.
+- UI-D03: retain current permissions and authenticated administrator access; no new employee restrictions at this stage.
+- UI-D04: retain current desktop customization and shortcuts; no enforced corporate lockdown.
+- UI-D05: Windows 11 at the Lenovo's actual native resolution and effective scaling is the geometry and interaction reference. Measure the real panel resolution and scaling first; compare against Windows 11 at equivalent settings. Existing geometry targets are provisional until verified. Preserve Forest artwork and left-aligned Start for now; report any alignment difference for review.
 Native IceWM limitations must be reported with alternatives and cost; do not replace desktop stack or add resident services without approval.
