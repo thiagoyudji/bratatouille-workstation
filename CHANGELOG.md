@@ -15,3 +15,5 @@
 - 014: native taskbar color overrides, percentage battery fallback, simplified work menu and network settings access. Custom battery and network tray artwork remain pending; visual validation pending.
 
 - 015: centered small logo, browser HTTPS shortcut, PNG WhatsApp icon, rename custom settings submenu. Native taskbar borders and tray icons unresolved; CI and hardware pending.
+
+- 016: normal user terminal in Ferramentas and application launcher; preserves authenticated admin terminal. No graphical environment required to install.
