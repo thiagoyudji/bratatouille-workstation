@@ -1,0 +1,8 @@
+# Master — V8 development
+Base: master @ 5fcac6d4b885d3a176b2ed1eed42f3575b6f42c3
+
+- Inherited migrations 001–023; 023 visual candidate not hardware accepted.
+- V8: corrected visual laboratory shell to fail on migration errors. No new dependency or migration in this commit.
+- CI: pending. Hardware installation: not verified. Not ready for deployment.
+- Pending: clock/date, Portuguese locale, graphical volume, grouping, login and file manager polish.
+- Installation after approval: `git switch master && git pull --ff-only && bash install.sh`.

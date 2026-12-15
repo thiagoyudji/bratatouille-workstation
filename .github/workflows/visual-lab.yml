@@ -16,7 +16,7 @@ jobs:
           icewm --version > evidence/version.txt
           icewm --help > evidence/help.txt 2>&1
           cp /usr/share/icewm/preferences evidence/native-preferences.txt
-          xvfb-run -a -s '-screen 0 1366x768x24' bash -c '
+          xvfb-run -a -s '-screen 0 1366x768x24' bash -ec '
             export HOME=$(mktemp -d)
             export ICEWM_PRIVCFG="$HOME/.icewm"
             mkdir -p "$ICEWM_PRIVCFG"
