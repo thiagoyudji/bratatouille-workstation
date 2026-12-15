@@ -28,3 +28,6 @@
 
 ## V8 development
 - Visual laboratory now stops on candidate migration failures instead of continuing to screenshots. Migration 023 remains experimental.
+
+## V9 experimental
+- 024: native 24-hour clock and numeric date, weekday tooltip; single-line fallback. CI and hardware acceptance pending.

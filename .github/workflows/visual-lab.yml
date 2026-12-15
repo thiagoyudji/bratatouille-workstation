@@ -38,6 +38,8 @@ jobs:
             wait "$wm" || true
             bash migrations/023_forest_interface.sh
             bash migrations/023_forest_interface.sh
+            bash migrations/024_native_clock.sh
+            bash migrations/024_native_clock.sh
             icewm > evidence/candidate.log 2>&1 &
             wm=$!
             sleep 3
