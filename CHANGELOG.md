@@ -28,3 +28,8 @@
 
 ## V8 development
 - Visual laboratory now stops on candidate migration failures instead of continuing to screenshots. Migration 023 remains experimental.
+
+## V9 experimental
+- 024: native 24-hour clock and numeric date, weekday tooltip; single-line fallback. CI and hardware acceptance pending.
+
+- 025: graphical volume launcher via pavucontrol, no new resident service configured; audio server and hardware validation pending.

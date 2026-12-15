@@ -13,12 +13,16 @@ ROOT = Path(__file__).resolve().parent
 STATE = Path.home() / ".local/state/bratatouille-workstation"
 
 def ensure_dependencies(name):
-    if name != "018_audio_access.sh":
+    requirements = {
+        "018_audio_access.sh": {"xterm": "xterm", "alsamixer": "alsa-utils", "rsvg-convert": "librsvg2-bin"},
+        "025_graphical_volume.sh": {"pavucontrol": "pavucontrol"},
+    }
+    packages = requirements.get(name)
+    if not packages:
         return
-    packages = {"xterm": "xterm", "alsamixer": "alsa-utils", "rsvg-convert": "librsvg2-bin"}
     missing = [package for command, package in packages.items() if not shutil.which(command)]
     if missing:
-        print("Instalando dependencias da 018: " + ", ".join(missing), flush=True)
+        print("Instalando dependencias de " + name + ": " + ", ".join(missing), flush=True)
         subprocess.run(["sudo", "apt-get", "update"], check=True)
         subprocess.run(["sudo", "apt-get", "install", "-y", "--no-install-recommends", *missing], check=True)
     absent = [command for command in packages if not shutil.which(command)]
