@@ -17,7 +17,7 @@ jobs:
       - run: apt-get update && apt-get install -y --no-install-recommends python3 bash shellcheck
       - run: python3 -m unittest discover -s tests -v
       - name: ShellCheck errors
-        run: find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -r shellcheck --severity=error
+        run: python3 tests/shellcheck_gate.py
   desktop:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
