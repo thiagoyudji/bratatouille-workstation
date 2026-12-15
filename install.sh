@@ -1,32 +1,28 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-export DEBIAN_FRONTEND=noninteractive
-BASE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-if (( EUID != 0 )); then echo "Execute: sudo bash install.sh" >&2; exit 1; fi
+cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+mode=${1:---update}
+case "$mode" in --update|--fresh) ;; *) echo 'Uso: bash install.sh [--update|--fresh]'; exit 2;; esac
 . /etc/os-release
-if [[ "$ID" != "debian" || "$VERSION_ID" != "13" ]]; then
-  echo "Este instalador requer Debian 13." >&2; exit 1
-fi
-TARGET_USER="${SUDO_USER:-}"
-if [[ -z "$TARGET_USER" || "$TARGET_USER" == "root" ]] || ! id "$TARGET_USER" >/dev/null 2>&1; then
-  echo "Execute a partir de seu usuario normal usando sudo." >&2; exit 1
-fi
-USER_HOME="$(getent passwd "$TARGET_USER" | cut -d: -f6)"
-TARGET_GROUP="$(id -gn "$TARGET_USER")"
-BACKUP_DIR="/var/backups/bratatouille-workstation/$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$BACKUP_DIR"
-log() { printf '\n[Bratatouille] %s\n' "$*"; }
-backup_file() {
-  local path="$1"
-  if [[ -e "$path" ]]; then
-    mkdir -p "$BACKUP_DIR$(dirname "$path")"
-    cp -a "$path" "$BACKUP_DIR$path"
-  fi
-}
-trap 'echo "Erro na linha $LINENO. Instalacao interrompida; verifique a mensagem acima." >&2' ERR
-for module in 01-system 02-performance 03-desktop 04-apps 05-browser 06-network 07-boot 08-security 09-branding; do
-  log "Executando $module"
-  source "$BASE_DIR/modules/$module.sh"
+[[ $ID == debian && $VERSION_ID == 13 ]] || { echo 'Requer Debian 13'; exit 1; }
+for f in bootstrap.sh upgrade-v5.sh rollback-v5.sh modules/{01-system,02-performance,03-desktop,04-apps,05-browser,06-network,07-boot,08-security,09-branding}.sh; do
+ test -s "$f" || { echo "Arquivo ausente: $f"; exit 1; }
+ bash -n "$f"
 done
-log "Instalacao concluida. Backups: $BACKUP_DIR"
-log "Reinicie quando desejar: sudo reboot"
+for f in assets/{wallpaper,wallpaper-v3,bratatouille-symbol}.svg assets/icons/{drive,envio,trello,whatsapp}.svg; do test -s "$f" || { echo "Arquivo ausente: $f"; exit 1; }; done
+if (( EUID == 0 )); then
+ user=${SUDO_USER:-}
+ [[ -n "$user" && "$user" != root ]] || { echo 'Execute a partir do usuario da estacao'; exit 1; }
+else
+ user=$(id -un)
+fi
+if [[ "$mode" == --fresh ]]; then
+ if (( EUID == 0 )); then bash bootstrap.sh; else sudo bash bootstrap.sh; fi
+fi
+for cmd in icewm pcmanfm firefox-esr; do command -v "$cmd" >/dev/null || { echo "Falta $cmd. Para maquina nova: bash install.sh --fresh"; exit 1; }; done
+if (( EUID == 0 )); then
+ runuser -u "$user" -- bash "$PWD/upgrade-v5.sh"
+else
+ bash upgrade-v5.sh
+fi
+echo 'Bratatouille v0.5 concluida. Reinicie ou reabra a sessao.'
