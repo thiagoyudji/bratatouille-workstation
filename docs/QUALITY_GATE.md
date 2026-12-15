@@ -1,0 +1,2 @@
+# Quality gate
+Read all governance before coding; inspect actual code, root cause, official docs and installed versions. Define acceptance. Test Bash syntax, Python, desktop entries, assets, fresh/upgrade/retry/failure/recovery and journal. Graphical test: login/boot, visible controls, menu/bar, HTTPS, clock no rectangle and reappears, no overlap, Wi-Fi/audio/power. Measure performance. Report actual tests and limitations; experimental commits allowed with disclosure, stable only after VM and hardware evidence. Update changelog.
