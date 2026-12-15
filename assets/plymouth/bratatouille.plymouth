@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Bratatouille
+Description=Bratatouille Workstation
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/bratatouille
+ScriptFile=/usr/share/plymouth/themes/bratatouille/bratatouille.script
