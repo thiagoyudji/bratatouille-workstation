@@ -1,10 +1,14 @@
 #!/bin/bash
 set -Eeuo pipefail
+trap 'echo "Boot migration: falha na linha $LINENO: $BASH_COMMAND" >&2' ERR
 # Run only on the supported Debian GRUB boot path.
 [[ -f /etc/default/grub && -d /etc/default/grub.d ]] || { echo 'GRUB nao suportado; boot preservado.'; exit 1; }
-command -v update-grub >/dev/null
-command -v update-initramfs >/dev/null
+sudo -v
+for cmd in update-grub update-initramfs; do
+ sudo sh -c 'command -v "$1" >/dev/null' sh "$cmd" || { echo "Comando administrativo ausente: $cmd" >&2; exit 1; }
+done
 for f in assets/plymouth/bratatouille.{plymouth,script} assets/bratatouille-symbol.svg; do test -s "$f"; done
+sudo apt-get update
 sudo apt-get install -y --no-install-recommends plymouth plymouth-themes librsvg2-bin
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
