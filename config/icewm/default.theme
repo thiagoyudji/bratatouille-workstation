@@ -1,0 +1,36 @@
+ThemeDescription="Bratatouille Signature"
+Look=metal
+TitleBarHeight=32
+BorderSizeX=3
+BorderSizeY=3
+DlgBorderSizeX=3
+DlgBorderSizeY=3
+TitleButtonsLeft="s"
+TitleButtonsRight="xmi"
+TitleButtonsSupported="xmis"
+SmallIconSize=32
+MenuIconSize=24
+TaskBarClockLeds=0
+ColorActiveTitleBar="#414B36"
+ColorActiveTitleBarText="#FFFFFF"
+ColorNormalTitleBar="#333630"
+ColorNormalTitleBarText="#EAE5D9"
+ColorActiveBorder="#414B36"
+ColorNormalBorder="#333630"
+ColorTaskBar="#414B36"
+ColorClock="#414B36"
+ColorClockText="#FFFFFF"
+ColorNormalTaskBarApp="#414B36"
+ColorNormalTaskBarAppText="#FFFFFF"
+ColorActiveTaskBarApp="#414B36"
+ColorActiveTaskBarAppText="#FFFFFF"
+ColorMinimizedTaskBarApp="#D8D4C8"
+ColorMinimizedTaskBarAppText="#22241F"
+ColorNormalMenu="#F4F0E6"
+ColorNormalMenuItemText="#22241F"
+ColorActiveMenuItem="#414B36"
+ColorActiveMenuItemText="#FFFFFF"
+TitleFontNameXft="DejaVu Sans:size=11:bold"
+MenuFontNameXft="DejaVu Sans:size=11"
+NormalTaskBarFontNameXft="DejaVu Sans:size=10"
+ActiveTaskBarFontNameXft="DejaVu Sans:size=10:bold"

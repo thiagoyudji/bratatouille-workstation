@@ -1,41 +1,17 @@
-# Bratatouille Workstation
+# Bratatouille Workstation v0.5 (experimental)
 
-Debian 13 + IceWM minimalista para Lenovo Yoga 300, Celeron N2840, 2 GB de RAM e eMMC de 32 GB.
+Debian 13 + IceWM. Clone in ~/bratatouille-workstation. Run as normal user.
 
-## Versoes
-
-- **master**: v0.2 estavel para teste no Lenovo.
-- **v0.3**: versao em preparacao, com simbolo da panela sem o lettering, wallpaper e tela de login.
-
-A v0.3 esta em uma branch separada para evitar que o comando `git pull` no Lenovo atualize a v0.2 por acidente.
-
-## Instalacao v0.2 no Lenovo
-
+Existing machine:
 ```bash
-cd /tmp/bratatouille-workstation
 git pull --ff-only
-sudo bash install.sh
-sudo reboot
+bash install.sh --dry-run
+bash install.sh
 ```
 
-## O que a v0.3 acrescenta
+New Debian 13 machine: bash install.sh --fresh (requires python3 and sudo).
+Status: bash install.sh --status.
 
-- Simbolo da panela em SVG vetorial a partir da marca enviada; sem o texto manuscrito.
-- Wallpaper escuro estatico e simples, aplicado pelo PCManFM.
-- Fundo de login LightDM com a mesma identidade.
-- Nada de compositor, animacoes ou novos servicos em segundo plano.
-- Preserva Firefox, ZRAM, Wi-Fi, sessao do usuario e boot.
-- Backup de arquivos de configuracao substituidos.
+Migrations are discovered automatically and recorded per user in ~/.local/state/bratatouille-workstation/journal.json after success. 001 adopts existing installations by checking required commands (not a full audit) or provisions fresh machines; 002 applies Signature; 003 configures Plymouth on GRUB. No persistent Python process. Never edit applied migrations; append new ones. Current checksum covers migration scripts, not referenced assets/helpers. Do not use multiple users to provision the same machine yet.
 
-**Importante:** o logo aparece na tela de login e area de trabalho; a tela grafica **durante o boot (Plymouth)** nao e instalada automaticamente nesta versao. Antes disso precisamos validar a compatibilidade com video UEFI e o eMMC desta maquina.
-
-## Atualizacao v0.3 — somente apos liberacao
-
-```bash
-cd /tmp/bratatouille-workstation
-git fetch origin v0.3
-git switch -c v0.3 --track origin/v0.3
-sudo bash install.sh
-```
-
-A v0.3 ainda precisa ser validada no Lenovo. Nenhum arquivo de segredo deve ser enviado ao repositorio.
+Boot recovery: at GRUB edit the boot entry and remove splash for a one-time boot. For permanent recovery remove /etc/default/grub.d/90-bratatouille.cfg (or restore previous copy from printed backup), restore previous Plymouth theme using sudo plymouth-set-default-theme THEME, then sudo update-initramfs -u -k all and sudo update-grub. Backups do not uninstall packages. No automatic rollback. Hardware/VM testing pending. Do not delete journal to force reruns.

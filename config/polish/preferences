@@ -1,0 +1,10 @@
+SmallIconSize=32
+MenuIconSize=24
+TaskBarClockLeds=0
+TaskBarShowWindowListMenu=0
+TaskBarShowWorkspaces=0
+TaskBarShowAPMGraph=0
+TaskBarShowCPUStatus=0
+TaskBarShowMEMStatus=0
+TaskBarShowNetStatus=0
+TimeFormat="%H:%M"

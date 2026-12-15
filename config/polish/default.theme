@@ -1,0 +1,29 @@
+ThemeDescription="Bratatouille Polish"
+Look=motif
+TitleBarHeight=34
+BorderSizeX=4
+BorderSizeY=4
+DlgBorderSizeX=4
+DlgBorderSizeY=4
+TitleButtonsLeft="s"
+TitleButtonsRight="xmi"
+TitleButtonsSupported="xmis"
+ColorActiveTitleBar="#414B36"
+ColorActiveTitleBarText="#FFFFFF"
+ColorNormalTitleBar="#333630"
+ColorNormalTitleBarText="#EAE5D9"
+ColorActiveBorder="#414B36"
+ColorNormalBorder="#333630"
+ColorTaskBar="#414B36"
+ColorClock="#414B36"
+ColorClockText="#FFFFFF"
+ColorNormalTaskBarApp="#333630"
+ColorNormalTaskBarAppText="#FFFFFF"
+ColorActiveTaskBarApp="#EAE5D9"
+ColorActiveTaskBarAppText="#22241F"
+ColorNormalMenu="#F4F0E6"
+ColorNormalMenuItemText="#22241F"
+ColorActiveMenuItem="#414B36"
+ColorActiveMenuItemText="#FFFFFF"
+TitleFontNameXft="DejaVu Sans:size=11:bold"
+MenuFontNameXft="DejaVu Sans:size=11"
