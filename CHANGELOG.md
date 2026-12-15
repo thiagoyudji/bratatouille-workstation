@@ -21,3 +21,5 @@
 - 017: explicit native toolbar/button colors, transparent clock background, consistent battery typography and solid taskbar pixmaps. Native bevel removal not guaranteed; visual acceptance pending.
 
 - 018: monochrome speaker shortcut to existing ALSA mixer; preserves native battery percentage and NetworkManager tray. Not a live volume indicator; custom network and battery artwork deferred pending validated implementation. No new resident process.
+
+- 019: explicitly target PCManFM default profile and require saved wallpaper path before migration succeeds. Hardware reboot acceptance pending. 018 installation status must be checked; tray artwork and taskbar bevels remain unresolved.
