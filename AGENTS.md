@@ -10,3 +10,6 @@ Append numbered scripts in migrations/; main.py discovers them automatically. Ne
 Backup cleanup must follow docs/ARCHITECTURE.md; explicit opt-in, preview, no symlinks, preserve recovery and journal. Never delete unknown or active backups.
 
 Read docs/ACCEPTANCE.md before any change. Every new migration requires tests/acceptance/NNN.md and user-facing installation, expected results, exact manual tests and requested photos. Report actual CI results and unresolved regressions. Do not declare stable without evidence.
+
+## UI contract
+Read docs/UI_IMPLEMENTATION.md before any change. Its requirement IDs, evidence gate and open decisions are mandatory. Do not infer unresolved product policy. Preserve approved artwork and distinguish measured geometry from proposed targets. No promotion to v0.7 until relevant lab evidence is reviewed.
