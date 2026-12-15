@@ -35,12 +35,15 @@ cp assets/icons/{drive,trello,envio,mail,folder}.svg "$icons/"
 cat > "$icons/whatsapp.svg" <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#25D366"/><path d="M24 73l4-15a27 27 0 1 1 11 11z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M37 33c-5 1-6 6-3 13 5 11 15 17 23 17 5 0 8-4 8-7l-10-5-5 5c-6-3-10-7-13-13l4-4z" fill="#fff"/></svg>
 SVG
-cp config/icewm/default.theme "$theme/default.theme"
+cp -a config/icewm/. "$theme/"
 printf 'Theme="Bratatouille/default.theme"\n' > "$ice/theme"
 touch "$ice/preferences"
 pref(){ sed -i "/^[[:space:]]*$1[[:space:]]*=/d" "$ice/preferences"; printf '%s=%s\n' "$1" "$2" >> "$ice/preferences"; }
-pref TaskBarIconSize 32
-pref TaskBarHeight 40
+pref SmallIconSize 32
+pref MenuIconSize 24
+pref TaskBarClockLeds 0
+pref TaskBarShowWindowListMenu 0
+pref TaskBarShowAPMGraph 0
 pref TaskBarShowWorkspaces 0
 pref TaskBarShowCPUStatus 0
 pref TaskBarShowMEMStatus 0
