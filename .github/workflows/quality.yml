@@ -17,7 +17,14 @@ jobs:
       - run: apt-get update && apt-get install -y --no-install-recommends python3 bash shellcheck
       - run: python3 -m unittest discover -s tests -v
       - name: ShellCheck errors
-        run: find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -r shellcheck --severity=error
+        run: python3 tests/shellcheck_gate.py
+      - name: Debian viewer package integration
+        run: |
+          apt-get install -y --no-install-recommends sudo ristretto evince xdg-utils
+          useradd -m viewer-test
+          printf 'viewer-test ALL=(root) NOPASSWD: /usr/bin/apt-get\n' > /etc/sudoers.d/viewer-test
+          chmod 440 /etc/sudoers.d/viewer-test
+          runuser -u viewer-test -- env HOME=/home/viewer-test bash migrations/008_essential_viewers.sh
   desktop:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

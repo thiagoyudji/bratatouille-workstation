@@ -3,3 +3,8 @@
 001–005 foundation, branding, polish and clock. Known defects: clock rectangle, taskbar, invisible controls, login and wallpaper. Governance and backup retention policy added; no stable release.
 
 - Added experimental Debian 13 CI: journal regression tests, shell and asset checks, IceWM window lifecycle smoke test. CI results not yet verified.
+
+## v0.6 experimental
+008–011 viewers, admin terminal, native battery graph and file associations. CI: narrow checksum-bound exceptions for three legacy SC1087 findings; no frozen migration modified. New CI result pending.
+
+- 012: restore original symbol on Forest wallpaper; experimental Conky utility window stacking fix. Hardware acceptance and graphical regression automation pending.
