@@ -1,0 +1,41 @@
+name: Visual laboratory
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y --no-install-recommends icewm pcmanfm python3 librsvg2-bin xvfb xauth xterm xdotool dbus-x11 fonts-dejavu-core imagemagick
+      - name: Capture native configuration and baseline
+        run: |
+          mkdir -p evidence
+          icewm --version > evidence/version.txt
+          icewm --help > evidence/help.txt 2>&1
+          cp /usr/share/icewm/preferences evidence/native-preferences.txt
+          xvfb-run -a -s '-screen 0 1366x768x24' bash -c '
+            export HOME=$(mktemp -d)
+            export ICEWM_PRIVCFG="$HOME/.icewm"
+            mkdir -p "$ICEWM_PRIVCFG"
+            bash migrations/006_design_system.sh
+            icewm > evidence/icewm.log 2>&1 &
+            wm=$!
+            trap "kill $wm || true" EXIT
+            sleep 2
+            xterm -title BaselineOne &
+            xterm -title BaselineTwo &
+            timeout 15 xdotool search --sync --onlyvisible --name BaselineTwo
+            sleep 2
+            import -window root evidence/baseline.png
+            xdotool key ctrl+Escape
+            sleep 1
+            import -window root evidence/menu.png
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-evidence
+          path: evidence/
