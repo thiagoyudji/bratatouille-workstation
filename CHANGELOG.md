@@ -37,3 +37,6 @@
 ## V10 corrective development
 - 026: experimental contrast correction.
 - 027: explicit Tools menu icons, repeatability check. Hardware pending.
+
+## V11 development
+- Expanded visual evidence matrix and automated capture completeness checks. Rendered visual approval and hardware validation pending.

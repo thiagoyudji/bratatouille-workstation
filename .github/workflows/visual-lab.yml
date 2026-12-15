@@ -7,23 +7,27 @@ jobs:
     runs-on: ubuntu-24.04
     container: debian:13
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [1366x768, 1280x720]
     steps:
       - uses: actions/checkout@v4
-      - run: apt-get update && apt-get install -y --no-install-recommends icewm pcmanfm python3 librsvg2-bin xvfb xauth xterm xdotool dbus-x11 fonts-dejavu-core imagemagick pavucontrol
+      - run: apt-get update && apt-get install -y --no-install-recommends icewm pcmanfm python3 librsvg2-bin xvfb xauth xterm xdotool x11-utils procps dbus-x11 fonts-dejavu-core imagemagick pavucontrol
       - name: Capture native configuration and baseline
         run: |
           mkdir -p evidence
           icewm --version > evidence/version.txt
           icewm --help > evidence/help.txt 2>&1
           cp /usr/share/icewm/preferences evidence/native-preferences.txt
-          xvfb-run -a -s '-screen 0 1366x768x24' bash -ec '
+          xvfb-run -a -s '-screen 0 ${{ matrix.resolution }}x24' bash -ec '
             export HOME=$(mktemp -d)
             export ICEWM_PRIVCFG="$HOME/.icewm"
             mkdir -p "$ICEWM_PRIVCFG"
             bash migrations/006_design_system.sh
             icewm > evidence/icewm.log 2>&1 &
             wm=$!
-            trap "kill $wm || true" EXIT
+            trap '\''kill "$wm" 2>/dev/null || true'\'' EXIT
             sleep 2
             xterm -title BaselineOne &
             xterm -title BaselineTwo &
@@ -60,6 +64,19 @@ jobs:
             timeout 15 xdotool search --sync --onlyvisible --name CandidateTwo
             sleep 2
             import -window root evidence/candidate.png
+            xdotool search --onlyvisible --name CandidateOne windowactivate --sync
+            sleep 1
+            import -window root evidence/candidate-active-one.png
+            xdotool search --onlyvisible --name CandidateTwo windowactivate --sync
+            sleep 1
+            import -window root evidence/candidate-active-two.png
+            xdotool search --onlyvisible --name CandidateTwo windowminimize
+            sleep 1
+            import -window root evidence/candidate-minimized.png
+            xdotool search --name CandidateTwo windowactivate --sync
+            xwininfo -root -tree > evidence/window-tree.txt
+            free -m > evidence/memory.txt
+            ps -eo pid,comm,rss --sort=-rss > evidence/processes.txt
             xdotool key ctrl+Escape
             sleep 1
             import -window root evidence/candidate-menu.png
@@ -70,8 +87,15 @@ jobs:
             cat evidence/candidate.log
             grep -Ei "TaskBarShowShowDesktopButton|Color.*TaskBar|ColorToolTip|Look=" evidence/native-preferences.txt || true
           '
+      - name: Verify captured evidence
+        run: |
+          for f in baseline candidate candidate-active-one candidate-active-two candidate-minimized candidate-menu candidate-files; do
+            test "$(identify -format '%wx%h' "evidence/$f.png")" = '${{ matrix.resolution }}'
+          done
+          test -s evidence/window-tree.txt
+          test -s evidence/memory.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: visual-evidence
+          name: visual-evidence-${{ matrix.resolution }}
           path: evidence/
