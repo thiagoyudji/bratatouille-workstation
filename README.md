@@ -2,59 +2,40 @@
 
 Debian 13 + IceWM minimalista para Lenovo Yoga 300, Celeron N2840, 2 GB de RAM e eMMC de 32 GB.
 
-## Estado
+## Versoes
 
-**v0.2 — personalizacao visual e correcao de atalhos.** O papel de parede e os icones SVG sao ilustracoes locais leves, nao logos oficiais. Nao usamos um ambiente grafico completo nem compositor.
+- **master**: v0.2 estavel para teste no Lenovo.
+- **v0.3**: versao em preparacao, com simbolo da panela sem o lettering, wallpaper e tela de login.
 
-## Atualizar no Lenovo (instalacao anterior)
+A v0.3 esta em uma branch separada para evitar que o comando `git pull` no Lenovo atualize a v0.2 por acidente.
 
-Abra um terminal e execute **um comando por vez**:
+## Instalacao v0.2 no Lenovo
 
 ```bash
 cd /tmp/bratatouille-workstation
 git pull --ff-only
 sudo bash install.sh
-```
-
-Se a pasta nao existir:
-
-```bash
-cd /tmp
-git clone https://github.com/thiagoyudji/bratatouille-workstation.git
-cd bratatouille-workstation
-sudo bash install.sh
-```
-
-Ao finalizar:
-
-```bash
 sudo reboot
 ```
 
-**Nao use `curl ... | bash`.** Revise o conteudo antes de executar. Ainda requer validacao no equipamento real.
+## O que a v0.3 acrescenta
 
-## O que a v0.2 faz
+- Simbolo da panela em SVG vetorial a partir da marca enviada; sem o texto manuscrito.
+- Wallpaper escuro estatico e simples, aplicado pelo PCManFM.
+- Fundo de login LightDM com a mesma identidade.
+- Nada de compositor, animacoes ou novos servicos em segundo plano.
+- Preserva Firefox, ZRAM, Wi-Fi, sessao do usuario e boot.
+- Backup de arquivos de configuracao substituidos.
 
-- Aplica papel de parede verde Bratatouille via PCManFM.
-- Substitui os cinco atalhos gerenciados pelo projeto, corrigindo o WhatsApp que aparecia como arquivo generico.
-- Usa icones vetoriais leves e um so perfil do Firefox ESR.
-- Reduz indicadores tecnicos da barra IceWM.
-- Preserva cookies, logins, historico e cache do navegador.
-- Mantem ZRAM atual, particionamento, Wi-Fi, contas e boot.
-- Faz backups dos arquivos substituidos em `/var/backups/bratatouille-workstation/`.
+**Importante:** o logo aparece na tela de login e area de trabalho; a tela grafica **durante o boot (Plymouth)** nao e instalada automaticamente nesta versao. Antes disso precisamos validar a compatibilidade com video UEFI e o eMMC desta maquina.
 
-## Estrutura
+## Atualizacao v0.3 — somente apos liberacao
 
-- `install.sh`: orquestra os modulos.
-- `modules/01-system.sh`: base grafica e Firefox ESR.
-- `modules/02-performance.sh`: ZRAM.
-- `modules/03-desktop.sh`: PCManFM, papel de parede e barra.
-- `modules/04-apps.sh`: atalhos da area de trabalho.
-- `modules/05-browser.sh`: preservacao do Firefox.
-- `modules/06-network.sh`: utilitarios de rede, sem migracao de interface.
-- `modules/07-boot.sh`: boot inalterado.
-- `modules/08-security.sh`: pacote de seguranca.
+```bash
+cd /tmp/bratatouille-workstation
+git fetch origin v0.3
+git switch -c v0.3 --track origin/v0.3
+sudo bash install.sh
+```
 
-## Futuras melhorias
-
-Login grafico e boot, seguranca para operacoes financeiras, controles de volume/energia e teste com WhatsApp/Trello autenticados. Nao ativar automaticamente login para usuarios compartilhados sem revisar os riscos. Nao armazenar credenciais neste repositorio.
+A v0.3 ainda precisa ser validada no Lenovo. Nenhum arquivo de segredo deve ser enviado ao repositorio.
