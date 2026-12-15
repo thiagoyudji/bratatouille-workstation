@@ -9,3 +9,5 @@ V9 is awaiting hardware approval; rebase/integrate updated master after V9 merge
 - Clock functional, Portuguese weekday visible; reject crowded single-line layout. Target Windows reference: right-aligned two lines HH:mm and dd/MM/yyyy, padding and spacing, no clipping, preserve timezone.
 - Volume UX rejected: right tray speaker, single-click compact slider and mute, advanced pavucontrol only via settings. Verify actual audio and output state; no new resident process without approval. Native IceWM feasibility and resource cost must be verified before choosing implementation.
 - V9 sound playback not confirmed by this feedback. V10 fixes pending; no merge authorization.
+
+- Integrated master f3f586519ca1bf151cad9feac23f87b76a246725 after V9 merge; 024 and 025 preserved byte-for-byte. V10 CI and hardware pending.
