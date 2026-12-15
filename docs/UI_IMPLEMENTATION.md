@@ -33,3 +33,8 @@ Normative terms MUST, MUST NOT and SHOULD apply to every agent. DESIGN_SYSTEM.md
 - UI-D04: retain current desktop customization and shortcuts; no enforced corporate lockdown.
 - UI-D05: Windows 11 at the Lenovo's actual native resolution and effective scaling is the geometry and interaction reference. Measure the real panel resolution and scaling first; compare against Windows 11 at equivalent settings. Existing geometry targets are provisional until verified. Preserve Forest artwork and left-aligned Start for now; report any alignment difference for review.
 Native IceWM limitations must be reported with alternatives and cost; do not replace desktop stack or add resident services without approval.
+
+## Additional maintainer feedback
+- UI-14: Taskbar clock must display local time (24-hour HH:mm) and date (dd/MM/yyyy), with Portuguese weekday visible in tooltip or calendar; prefer two-line Windows 11-style clock/date. Clicking opens a lightweight calendar if natively supported. Verify date rollover, weekday and no clipping. Preserve existing timezone unless incorrect and explicitly confirmed.
+- UI-15: Default interface language Brazilian Portuguese (pt_BR.UTF-8), including menus, file manager, calendar and system dialogs where translations exist. Preserve physical French AZERTY keyboard mapping independently of display language. Verify accents, date formatting and keyboard input after relogin. Report untranslated native components.
+- UI-08 clarification: visible speaker control in right system tray preferred, recognizable mute state, graphical slider and mute toggle; preserve audio backend and avoid additional resident processes unless approved. Verify actual device volume changes, not just dialog appearance.
