@@ -1,0 +1,31 @@
+name: Workstation quality
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container: debian:13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: apt-get update && apt-get install -y --no-install-recommends python3 bash shellcheck
+      - run: python3 -m unittest discover -s tests -v
+      - name: ShellCheck errors
+        run: find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -r shellcheck --severity=error
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: debian:13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: apt-get update && apt-get install -y --no-install-recommends python3 icewm pcmanfm conky-std librsvg2-bin xvfb xauth xterm xdotool dbus-x11 fonts-dejavu-core
+      - name: Native desktop smoke test
+        run: xvfb-run -a -s '-screen 0 1366x768x24' bash tests/desktop-smoke.sh
