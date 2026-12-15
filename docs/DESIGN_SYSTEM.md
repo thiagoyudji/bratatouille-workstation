@@ -5,13 +5,13 @@ Canonical design/tokens.json; CSS reference only, translate to verified native k
 Central clock disabled by maintainer request after failed hardware acceptance. Static branded wallpaper only; native taskbar clock remains. Any future clock must be part of wallpaper, never a window or input target.
 
 ## Mandatory workstation geometry — v0.7
-Windows 10-style left-aligned desktop interaction is the usability reference, not a requirement to copy Microsoft artwork. The following are Bratatouille design targets at 100% scale, not measured Windows specifications. Test at 1366x768 and 1280x720, with no clipping. Native limitations must be documented, never silently substituted.
+Windows 11 desktop interaction at the Lenovo's actual native resolution and equivalent effective scaling is the usability reference, not a requirement to copy Microsoft artwork. The following are Bratatouille design targets at 100% scale, not measured Windows specifications. Test at 1366x768 and 1280x720, with no clipping. Native limitations must be documented, never silently substituted.
 | Element | Target |
 |---|---|
 | Taskbar | bottom, 42 px high (40–44 acceptable), full width |
 | Start hit area | 48 x 42 px, original pot centered, 24–28 px artwork |
 | Pinned shortcuts | 44–48 px wide, 24 px artwork, no empty buttons |
-| Running task | 120–180 px preferred, truncate with ellipsis, active sage with deep text |
+| Running task | Windows 11-style grouped icon buttons, labels hidden by default; measure equivalent geometry; active sage with deep text |
 | Tray | right aligned, 24–32 px per icon, 16–20 px artwork, clock last |
 | Titlebar | 34 px high, controls at right, 40–46 px hit width where supported |
 | Menu | left anchored above Start, 280–320 px wide, 36–40 px rows, 24 px icons |
@@ -25,3 +25,6 @@ Use tokens exactly: background #202820, surface #303B2E, deep #151A15, accent #8
 
 ### Evidence gate
 For each change identify actual installed IceWM version and verify native keys against its documentation/source. Capture baseline and candidate at identical resolution, with two windows (active/inactive), open Start and Ferramentas, tooltip, file manager with selected item, and Run dialog. Measure actual taskbar/titlebar bounds and contrast; inspect screenshot pixels and visible controls, not just process success. Login, physical battery, audio and Wi-Fi require separate VM/hardware evidence. Record target versus measured value, screenshot artifact, pass/fail and limitations. Do not publish to v0.7 until relevant lab checks are reviewed. Never claim Windows measurements without source or direct measurement. No new resident service for cosmetic polish.
+
+## Maintainer approval — Windows 11 reference
+Measure native resolution and effective scaling on the Lenovo before finalizing geometry. Compare to Windows 11 at equivalent settings, including taskbar grouping, spacing, controls and hit targets. Existing pixel targets are provisional. Preserve Forest identity and approved icons. Suspend on lid close only after successful hardware resume validation. Existing permissions and desktop customization remain unchanged.
