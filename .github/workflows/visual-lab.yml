@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: apt-get update && apt-get install -y --no-install-recommends icewm pcmanfm python3 librsvg2-bin xvfb xauth xterm xdotool dbus-x11 fonts-dejavu-core imagemagick
+      - run: apt-get update && apt-get install -y --no-install-recommends icewm pcmanfm python3 librsvg2-bin xvfb xauth xterm xdotool dbus-x11 fonts-dejavu-core imagemagick pavucontrol
       - name: Capture native configuration and baseline
         run: |
           mkdir -p evidence
@@ -40,6 +40,10 @@ jobs:
             bash migrations/023_forest_interface.sh
             bash migrations/024_native_clock.sh
             bash migrations/024_native_clock.sh
+            printf '\''prog "Volume" audio-volume-high xterm -e alsamixer\n'\'' > "$ICEWM_PRIVCFG/toolbar"
+            bash migrations/025_graphical_volume.sh
+            bash migrations/025_graphical_volume.sh
+            grep -Fx '\''prog "Volume" audio-volume-high pavucontrol'\'' "$ICEWM_PRIVCFG/toolbar"
             icewm > evidence/candidate.log 2>&1 &
             wm=$!
             sleep 3
