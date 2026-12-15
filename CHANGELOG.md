@@ -11,3 +11,5 @@
 
 ## v0.7 experimental
 013 disables managed Conky startup and stops only the managed clock process; preserves wallpaper and native taskbar clock. Hardware and CI validation pending.
+
+- 014: native taskbar color overrides, percentage battery fallback, simplified work menu and network settings access. Custom battery and network tray artwork remain pending; visual validation pending.
