@@ -6,10 +6,24 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import shutil
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
 STATE = Path.home() / ".local/state/bratatouille-workstation"
+
+def ensure_dependencies(name):
+    if name != "018_audio_access.sh":
+        return
+    packages = {"xterm": "xterm", "alsamixer": "alsa-utils", "rsvg-convert": "librsvg2-bin"}
+    missing = [package for command, package in packages.items() if not shutil.which(command)]
+    if missing:
+        print("Instalando dependencias da 018: " + ", ".join(missing), flush=True)
+        subprocess.run(["sudo", "apt-get", "update"], check=True)
+        subprocess.run(["sudo", "apt-get", "install", "-y", "--no-install-recommends", *missing], check=True)
+    absent = [command for command in packages if not shutil.which(command)]
+    if absent:
+        raise SystemExit("Dependencias indisponiveis: " + ", ".join(absent))
 
 def main():
     p = argparse.ArgumentParser()
@@ -49,6 +63,7 @@ def main():
             if m.name in done:
                 continue
             print("Running " + m.name, flush=True)
+            ensure_dependencies(m.name)
             subprocess.run(["bash", str(m)], cwd=ROOT, env=env, check=True)
             done[m.name] = hashes[m.name]
             with tempfile.NamedTemporaryFile(mode="w", dir=STATE, delete=False) as f:
