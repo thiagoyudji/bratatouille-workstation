@@ -8,3 +8,5 @@ Only install.sh is public. main.py discovers numbered migrations automatically. 
 Append numbered scripts in migrations/; main.py discovers them automatically. Never edit applied migrations or their versioned dependencies. Keep new changes isolated; use explicit privilege escalation only for system changes. Record success only after verification; stop on failure. Test fresh, existing, repeat, failure and recovery paths. Current legacy wrappers and checksum coverage require further hardening. Do not claim stable until VM and hardware checks pass.
 
 Backup cleanup must follow docs/ARCHITECTURE.md; explicit opt-in, preview, no symlinks, preserve recovery and journal. Never delete unknown or active backups.
+
+Read docs/ACCEPTANCE.md before any change. Every new migration requires tests/acceptance/NNN.md and user-facing installation, expected results, exact manual tests and requested photos. Report actual CI results and unresolved regressions. Do not declare stable without evidence.
