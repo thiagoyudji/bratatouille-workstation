@@ -13,3 +13,6 @@ Read docs/ACCEPTANCE.md before any change. Every new migration requires tests/ac
 
 ## UI contract
 Read docs/UI_IMPLEMENTATION.md before any change. Its requirement IDs, evidence gate and open decisions are mandatory. Do not infer unresolved product policy. Preserve approved artwork and distinguish measured geometry from proposed targets. No promotion to v0.7 until relevant lab evidence is reviewed.
+
+## Branch and release reporting (maintainer decision)
+Master is the primary development branch. Release names use V7, V8, V9, etc.; do not create new auxiliary branches without a concrete need. Every branch must maintain a root BRANCH_CHANGES.md from its first change, updated in the same commit as each subsequent change. Include branch name, base ref and SHA, release target, chronological list of completed changes, migration IDs and filenames, affected components, dependencies, test evidence, pending items and known limitations. Explicitly distinguish migrations present in Git, validated in CI, merged into master, and actually applied on a workstation (only confirmed by its journal/status). Before merging, reconcile the manifest into CHANGELOG.md and preserve migration history. Never mark pending work as completed. Report the exact install command and whether a pull is ready. No undocumented migrations or silent branch changes.
