@@ -19,3 +19,5 @@
 - 016: normal user terminal in Ferramentas and application launcher; preserves authenticated admin terminal. No graphical environment required to install.
 
 - 017: explicit native toolbar/button colors, transparent clock background, consistent battery typography and solid taskbar pixmaps. Native bevel removal not guaranteed; visual acceptance pending.
+
+- 018: monochrome speaker shortcut to existing ALSA mixer; preserves native battery percentage and NetworkManager tray. Not a live volume indicator; custom network and battery artwork deferred pending validated implementation. No new resident process.
