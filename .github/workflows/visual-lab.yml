@@ -44,6 +44,13 @@ jobs:
             bash migrations/025_graphical_volume.sh
             bash migrations/025_graphical_volume.sh
             grep -Fx '\''prog "Volume" audio-volume-high pavucontrol'\'' "$ICEWM_PRIVCFG/toolbar"
+            bash migrations/026_taskbar_contrast.sh
+            python3 tests/visual_contrast.py "$ICEWM_PRIVCFG"
+            printf '\''prog "Terminal" utilities-terminal xterm\nprog "Rede" network-wireless nm-connection-editor\nprog "Volume" audio-volume-high pavucontrol\nprog "Terminal administrativo" utilities-terminal xterm -e sudo -i\n'\'' > "$ICEWM_PRIVCFG/menu"
+            bash migrations/027_menu_icons.sh
+            bash migrations/027_menu_icons.sh
+            test -s "$HOME/.local/share/bratatouille-027/icon-3.png"
+            grep -F "bratatouille-027/icon-3.png" "$ICEWM_PRIVCFG/menu"
             icewm > evidence/candidate.log 2>&1 &
             wm=$!
             sleep 3
