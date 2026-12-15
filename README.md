@@ -1,31 +1,17 @@
-# Bratatouille Workstation v0.5 — Signature Edition
+# Bratatouille Workstation v0.5 (experimental)
 
-Debian 13 + IceWM. Versao experimental.
+Debian 13 + IceWM. Clone in ~/bratatouille-workstation. Run as normal user.
 
-## Primeira clonagem (usuario normal)
-
+Existing machine:
 ```bash
-cd ~
-git clone -b v0.5 https://github.com/thiagoyudji/bratatouille-workstation.git
-cd bratatouille-workstation
-```
-
-## Atualizar maquina existente
-
-```bash
-cd ~/bratatouille-workstation
-git fetch origin
-git switch v0.5
 git pull --ff-only
+bash install.sh --dry-run
 bash install.sh
 ```
 
-## Preparar maquina nova Debian 13
+New Debian 13 machine: bash install.sh --fresh (requires python3 and sudo).
+Status: bash install.sh --status.
 
-```bash
-bash install.sh --fresh
-```
+Migrations are discovered automatically and recorded per user in ~/.local/state/bratatouille-workstation/journal.json after success. 001 adopts existing installations by checking required commands (not a full audit) or provisions fresh machines; 002 applies Signature; 003 configures Plymouth on GRUB. No persistent Python process. Never edit applied migrations; append new ones. Current checksum covers migration scripts, not referenced assets/helpers. Do not use multiple users to provision the same machine yet.
 
-O modo fresh instala a base e aplica a personalizacao ao usuario que iniciou o comando. Requer sudo. O modo padrao preserva a base existente e nao instala pacotes. Ambos verificam os arquivos antes de executar. Nao execute bootstrap.sh ou upgrade-v5.sh diretamente no fluxo normal.
-
-Reabra a sessao ou reinicie. Valide tema, atalhos, rede e memoria. Rollback de interface: bash rollback-v5.sh CAMINHO_DO_BACKUP. Nao reverte pacotes do bootstrap. Boot, logo no menu e validacao em hardware pendentes. Nao use /tmp.
+Boot recovery: at GRUB edit the boot entry and remove splash for a one-time boot. For permanent recovery remove /etc/default/grub.d/90-bratatouille.cfg (or restore previous copy from printed backup), restore previous Plymouth theme using sudo plymouth-set-default-theme THEME, then sudo update-initramfs -u -k all and sudo update-grub. Backups do not uninstall packages. No automatic rollback. Hardware/VM testing pending. Do not delete journal to force reruns.
