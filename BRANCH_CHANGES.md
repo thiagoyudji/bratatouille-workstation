@@ -1,12 +1,6 @@
-# V8 — release branch
-Base: master @ 5fcac6d4b885d3a176b2ed1eed42f3575b6f42c3
-
-- Inherited migrations 001–023; 023 visual candidate not hardware accepted.
-- V8: corrected visual laboratory shell to fail on migration errors. No new dependency or migration in this commit.
-- CI: pending. Hardware installation: not verified. Not ready for deployment.
-- Pending: clock/date, Portuguese locale, graphical volume, grouping, login and file manager polish.
-- Installation after approval: `git switch master && git pull --ff-only && bash install.sh`.
-
-- V8 branch created from master @ 9fe60d4ab2696d55f6030bb06bf9bb5716f1d7e2. Corrected governance: PR-only workflow, no direct master commits. Checks pending.
-
-- Mandatory Lenovo acceptance and explicit maintainer approval before merge; all release bugs must be resolved on V8 before V9. CI and hardware review pending.
+# V10 corrective release
+Base: master @ ec5e3de8d10f2eecff0177526c5fa3b63bde1bf6
+V9 is awaiting hardware approval; rebase/integrate updated master after V9 merge before testing or merging V10. No V10 installation before V9.
+- V8: unreadable taskbar text, distorted start icon, volume position and no sound, unmanaged Wi-Fi, battery appearance, visible backups and checkout, blue folder icons and menu selection.
+- V9: hardware findings pending.
+- 026: normalize taskbar label foreground/background in current theme and preferences; experimental, CI and hardware pending.
