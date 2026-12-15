@@ -8,3 +8,6 @@
 008–011 viewers, admin terminal, native battery graph and file associations. CI: narrow checksum-bound exceptions for three legacy SC1087 findings; no frozen migration modified. New CI result pending.
 
 - 012: restore original symbol on Forest wallpaper; experimental Conky utility window stacking fix. Hardware acceptance and graphical regression automation pending.
+
+## v0.7 experimental
+013 disables managed Conky startup and stops only the managed clock process; preserves wallpaper and native taskbar clock. Hardware and CI validation pending.
