@@ -19,3 +19,6 @@ Master is the integration base only. Never commit directly to master. Create seq
 
 ## Mandatory maintainer acceptance
 Green CI is necessary but never sufficient for merge. Release the candidate for Thiago's real Lenovo testing, provide exact installation and acceptance steps, and require his explicit approval of the current PR revision before merging. Any reported bug blocks merge and the next release; fix all outstanding release bugs on the same version branch using new migrations when already applied, rerun checks and obtain renewed hardware review. Do not start V9 until V8 is approved and merged; subsequent versions introduce new functionality rather than carrying unresolved bugs. Never infer approval from silence or successful CI.
+
+## Visual release gate
+A green workflow or screenshot artifact alone is not visual approval. Before inviting hardware testing, inspect actual candidate screenshots against baseline and design reference at target resolution; record evidence and PASS/FAIL/BLOCKED for each criterion. Configured contrast tests do not establish rendered contrast. Missing or uninspected evidence blocks readiness. Hardware-only audio, Wi-Fi and power remain explicitly pending until maintainer tests. Never claim visual approval from script exit status.
